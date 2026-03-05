@@ -1,0 +1,45 @@
+﻿@inherits LayoutComponentBase
+
+<div class="blazor-layout">
+    <header class="blazor-header">
+        <div class="header-left">
+            <div class="brand-logo">Blazor Portal</div>
+            <button class="menu-toggle" @onclick="ToggleSidebar">
+                <span class="oi oi-menu"></span>
+            </button>
+        </div>
+        <div class="header-right">
+            <select class="role-selector" @bind="CurrentRole">
+                @foreach (var role in Roles)
+                {
+                    <option value="@role">@role</option>
+                }
+            </select>
+            <div class="profile">
+                <img src="images/profile-placeholder.png" alt="Profile" class="profile-img" />
+            </div>
+        </div>
+    </header>
+
+    <div class="blazor-body">
+        <nav class="sidebar @(sidebarCollapsed ? "collapsed" : "")">
+            <ul>
+                <li><NavLink href="/" Match="NavLinkMatch.All">Home</NavLink></li>
+                <li><NavLink href="/dashboard">Dashboard</NavLink></li>
+                <li><NavLink href="/reports">Reports</NavLink></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            @Body
+        </main>
+    </div>
+</div>
+
+@code {
+    private bool sidebarCollapsed;
+    private List<string> Roles = new() { "Admin", "Manager", "User" };
+    private string CurrentRole = "User";
+
+    private void ToggleSidebar() => sidebarCollapsed = !sidebarCollapsed;
+}
